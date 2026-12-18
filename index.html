@@ -726,9 +726,12 @@ function svgForExport() {
     selected.forEach((area, i) => {
       const [x, y] = pt(R, i);
       const [lx, ly] = pt(R + 65, i);
+      const labelY = (count % 2 === 0 && i === count / 2)
+      ? ly - 55
+      : ly;
       const anchor = lx < cx - 30 ? 'end' : (lx > cx + 30 ? 'start' : 'middle');
       const lines = wrapText(area.name, 20);
-      const startY = ly - ((lines.length - 1) * 13);
+      const startY = labelY - ((lines.length - 1) * 13);
 
       s += `
         <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"
