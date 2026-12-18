@@ -767,6 +767,9 @@ function svgForExport() {
 
     const [x, y] = pt(R, i);
     const [lx, ly] = pt(R + 55, i);
+    
+    // Опускаем верхнюю подпись «Счастье»
+    const labelY = ly + (i === 0 ? 45 : 0);
 
     s += `
       <line
@@ -777,7 +780,7 @@ function svgForExport() {
       />
 
       <text
-        x="${lx}" y="${ly}"
+        x="${lx}" y="${labelY}"
         text-anchor="middle"
         font-family="Arial"
         font-size="23"
