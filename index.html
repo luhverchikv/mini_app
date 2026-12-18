@@ -1,442 +1,1040 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ef">
 <title>Колесо моей жизни</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
-    padding: 20px;
-    color: #2d2d3a;
-  }
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    background: #fff;
-    border-radius: 24px;
-    padding: 30px 40px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-  }
-  h1 {
-    text-align: center;
-    font-size: 2.2em;
-    margin-bottom: 8px;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .subtitle {
-    text-align: center;
-    color: #777;
-    margin-bottom: 25px;
-    font-size: 0.95em;
-  }
-  .date-block {
-    text-align: center;
-    margin-bottom: 25px;
-  }
-  .date-block input {
-    padding: 8px 14px;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    font-size: 1em;
-    text-align: center;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .date-block input:focus { border-color: #764ba2; }
+:root {
+  --bg: #f6f4ef;
+  --paper: #fffefa;
+  --ink: #29352f;
+  --muted: #788078;
+  --line: #dce1d8;
+  --accent: #668b75;
+  --accent2: #dce9df;
+}
 
-  .main-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    align-items: start;
-  }
-  @media (max-width: 820px) {
-    .main-grid { grid-template-columns: 1fr; }
-    .container { padding: 20px; }
-    h1 { font-size: 1.8em; }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.wrap {
+  width: min(100% - 32px, 920px);
+  margin: 0 auto;
+  padding: 34px 0 56px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+
+header p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid #e8e8df;
+  border-radius: 22px;
+  padding: clamp(16px, 4vw, 30px);
+  box-shadow: 0 10px 35px #26352b0a;
+  margin-bottom: 18px;
+}
+
+.wheel-wrap {
+  max-width: 570px;
+  margin: auto;
+}
+
+.wheel {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.section-title {
+  font: 500 1.55rem Georgia, serif;
+  margin: 0 0 6px;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+}
+
+.slider-row {
+  min-width: 0;
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.slider-head output {
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.plan-item label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.plan-item textarea {
+  width: 100%;
+  min-height: 112px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 12px;
+  font: 14px/1.5 inherit;
+  color: var(--ink);
+  outline: none;
+}
+
+.plan-item textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #668b751c;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 20px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+}
+
+.btn.secondary {
+  background: #e8eee8;
+  color: var(--ink);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.footer-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 18px 0 0;
+}
+
+.print-only {
+  display: none;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media(max-width:620px) {
+  .wrap {
+    width: min(100% - 22px, 540px);
+    padding-top: 25px;
   }
 
-  .wheel-wrap {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-  }
-  #wheel {
-    width: 100%;
-    max-width: 450px;
-    height: auto;
-    display: block;
-  }
-  @media (max-width: 820px) {
-    #wheel { max-width: 350px; }
+  .panel {
+    border-radius: 17px;
+    padding: 16px;
   }
 
-  .controls h2 {
-    font-size: 1.1em;
-    margin-bottom: 12px;
-    color: #444;
-  }
-  .slider-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .slider-row .label {
-    width: 160px;
-    font-weight: 500;
-    font-size: 0.95em;
-  }
-  .slider-row .color-dot {
-    width: 14px; height: 14px; border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .slider-row input[type=range] {
-    flex: 1;
-    accent-color: var(--clr);
-    cursor: pointer;
-  }
-  .slider-row .value {
-    width: 32px;
-    text-align: center;
-    font-weight: 700;
-    color: var(--clr);
-  }
-
-  .plans {
-    margin-top: 30px;
-  }
-  .plans h2 {
-    font-size: 1.2em;
-    margin-bottom: 15px;
-    color: #444;
-    text-align: center;
-  }
+  .sliders,
   .plan-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
-  .plan-card {
-    border: 2px solid var(--clr);
-    border-radius: 14px;
-    padding: 12px 14px;
-    background: #fafbff;
+
+  .plan-item textarea {
+    min-height: 90px;
   }
-  .plan-card .plan-title {
-    font-weight: 600;
-    font-size: 0.9em;
-    margin-bottom: 6px;
-    color: var(--clr);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .plan-card textarea {
-    width: 100%;
-    min-height: 70px;
-    border: none;
-    background: transparent;
-    resize: vertical;
-    font-family: inherit;
-    font-size: 0.9em;
-    outline: none;
-    color: #333;
+
+  .section-title {
+    font-size: 1.4rem;
   }
 
   .actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 25px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr;
   }
+
   .btn {
-    padding: 12px 24px;
-    border: none;
-    border-radius: 12px;
-    font-size: 1em;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-    color: #fff;
+    width: 100%;
   }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
-  .btn-print { background: linear-gradient(135deg, #667eea, #764ba2); }
-  .btn-save  { background: linear-gradient(135deg, #11998e, #38ef7d); }
+}
 
-  /* Стили для печати */
-  @media print {
-    body { background: #fff; padding: 0; }
-    .container { box-shadow: none; padding: 10px; }
-    .controls, .actions { display: none !important; }
-    .main-grid { grid-template-columns: 1fr; }
-    .plan-card textarea {
-      min-height: auto;
-      overflow: visible;
-    }
+/* ВЕРСИЯ ДЛЯ ПЕЧАТИ */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 13mm;
   }
 
-  /* Стили для сохранения картинки */
-  .saving .controls,
-  .saving .actions,
-  .saving .date-block {
+  body {
+    background: white;
+    color: #26332c;
+  }
+
+  .wrap {
+    width: 100%;
+    padding: 0;
+  }
+
+  .screen-only,
+  header .sub {
     display: none !important;
   }
-  .saving .main-grid {
-    grid-template-columns: 1fr !important;
-    gap: 20px;
+
+  .print-only {
+    display: block !important;
   }
-  .saving .container {
-    padding: 20px;
+
+  header {
+    margin-bottom: 14px;
   }
-  .saving .plan-grid {
+
+  h1 {
+    font-size: 28pt;
+  }
+
+  .panel {
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 0 0 14px;
+    break-inside: avoid;
+  }
+
+  .wheel-wrap {
+    max-width: 145mm;
+  }
+
+  .wheel {
+    max-height: 125mm;
+  }
+
+  .print-plans {
+    display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
   }
-  .saving .plan-card {
+
+  .print-plan {
+    border: 1px solid #dfe5dc;
+    border-radius: 9px;
     padding: 10px;
+    break-inside: avoid;
   }
-  .saving .plan-card textarea {
-    min-height: 50px;
-    font-size: 0.85em;
+
+  .print-plan h3 {
+    font-size: 11pt;
+    margin: 0 0 5px;
   }
+
+  .print-plan p {
+    font-size: 9.5pt;
+    white-space: pre-wrap;
+    margin: 0;
+    min-height: 20px;
+  }
+
+  .print-date {
+    font-size: 10pt;
+    color: #66736a;
+    text-align: center;
+    margin-top: 3px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="container" id="capture">
-  <h1>🎯 Колесо моей жизни</h1>
-  <p class="subtitle">Оцените каждую сферу от 0 до 10 и запишите шаги к идеалу</p>
 
-  <div class="date-block">
-    <label>📅 Дата: <input type="date" id="dateInput"></label>
+<main class="wrap">
+
+<header>
+  <h1>Колесо моей жизни</h1>
+  <p class="sub">
+    Остановись. Оцени, где ты сейчас,
+    и выбери, куда хочешь двигаться.
+  </p>
+  <p class="print-only print-date" id="printDate"></p>
+</header>
+
+<!-- КОЛЕСО -->
+
+<section class="panel">
+  <div class="wheel-wrap">
+    <svg
+      id="wheel"
+      class="wheel"
+      viewBox="0 0 560 540"
+      role="img"
+      aria-label="Колесо жизни с пятью направлениями и шкалой от нуля до десяти">
+    </svg>
   </div>
+</section>
 
-  <div class="main-grid">
-    <div class="wheel-wrap">
-      <svg id="wheel" viewBox="-280 -280 560 560" xmlns="http://www.w3.org/2000/svg"></svg>
-    </div>
+<!-- ПОЛЗУНКИ -->
 
-    <div class="controls">
-      <h2>Оцените каждую сферу (0–10)</h2>
-      <div id="sliders"></div>
-    </div>
-  </div>
+<section class="panel screen-only">
 
-  <div class="plans">
-    <h2>✨ Что я сделаю, чтобы приблизить каждую сферу к 10</h2>
-    <div class="plan-grid" id="plans"></div>
-  </div>
+  <h2 class="section-title">Мои оценки</h2>
 
-  <div class="actions">
-    <button class="btn btn-print" onclick="window.print()">🖨️ Распечатать</button>
-    <button class="btn btn-save" onclick="saveImage()">💾 Сохранить как картинку</button>
-  </div>
+  <p class="hint">
+    Передвигай ползунки от 0 до 10.
+    Колесо будет обновляться автоматически.
+  </p>
+
+  <div class="sliders" id="sliders"></div>
+
+</section>
+
+<!-- ПЛАН ДЕЙСТВИЙ -->
+
+<section class="panel screen-only">
+
+  <h2 class="section-title">Мои шаги к изменениям</h2>
+
+  <p class="hint">
+    Что конкретно я могу сделать,
+    чтобы приблизить каждую сферу к 10?
+  </p>
+
+  <div class="plan-grid" id="plans"></div>
+
+</section>
+
+<!-- ВЕРСИЯ ДЛЯ ПЕЧАТИ -->
+
+<section class="panel print-only">
+
+  <h2 class="section-title">Мой план развития</h2>
+
+  <div class="print-plans" id="printPlans"></div>
+
+</section>
+
+<!-- КНОПКИ -->
+
+<div class="actions screen-only">
+
+  <button class="btn" id="saveBtn">
+    Сохранить результат в PNG
+  </button>
+
+  <button class="btn secondary" id="printBtn">
+    Распечатать
+  </button>
+
 </div>
 
+<p class="footer-note screen-only">
+  Это не оценка твоей ценности.
+  Это точка отсчёта и возможность заметить свой путь.
+</p>
+
+</main>
+
 <script>
-const CRITERIA = [
-  { name: "Счастье",               color: "#ff6b9d" },
-  { name: "Уверенность в себе",    color: "#feca57" },
-  { name: "Удовлетворённость жизнью", color: "#48dbfb" },
-  { name: "Спокойствие (антитревога)", color: "#1dd1a1" },
-  { name: "Любовь к себе",         color: "#a29bfe" }
+
+// КРИТЕРИИ
+
+const areas = [
+  'Счастье',
+  'Уверенность в себе',
+  'Удовлетворённость жизнью',
+  'Спокойствие (антитревога)',
+  'Любовь к себе'
 ];
 
-const MAX_R = 200;
-const LEVELS = 10;
-const N = CRITERIA.length;
-const ANGLE_PER = (2 * Math.PI) / N;
-const START_ANGLE = -Math.PI / 2;
+// ЦВЕТА
 
-let values = CRITERIA.map(() => 5);
+const colors = [
+  '#668b75',
+  '#7d9b8a',
+  '#9aab83',
+  '#7896a0',
+  '#b18e79'
+];
 
-// Слайдеры
-const slidersBox = document.getElementById("sliders");
-CRITERIA.forEach((c, i) => {
-  const row = document.createElement("div");
-  row.className = "slider-row";
-  row.style.setProperty("--clr", c.color);
+// НАЧАЛЬНЫЕ ЗНАЧЕНИЯ
+
+const values = [5, 5, 5, 5, 5];
+
+const wheel = document.getElementById('wheel');
+const NS = 'http://www.w3.org/2000/svg';
+
+// СОЗДАНИЕ SVG-ЭЛЕМЕНТОВ
+
+function el(tag, attrs = {}, parent = wheel, text) {
+
+  const n = document.createElementNS(NS, tag);
+
+  Object.entries(attrs).forEach(([k, v]) => {
+    n.setAttribute(k, v);
+  });
+
+  if (text !== undefined) {
+    n.textContent = text;
+  }
+
+  parent.appendChild(n);
+
+  return n;
+}
+
+// КООРДИНАТЫ ТОЧЕК
+
+function point(cx, cy, r, i) {
+
+  const a = -Math.PI / 2 + i * 2 * Math.PI / 5;
+
+  return [
+    cx + Math.cos(a) * r,
+    cy + Math.sin(a) * r
+  ];
+}
+
+// ПРЕОБРАЗОВАНИЕ ТОЧЕК В POLYGON
+
+function polygon(points) {
+
+  return points
+    .map(p => p.map(v => v.toFixed(2)).join(','))
+    .join(' ');
+}
+
+// ОТРИСОВКА КОЛЕСА
+
+function renderWheel() {
+
+  wheel.innerHTML = '';
+
+  const cx = 280;
+  const cy = 265;
+  const R = 184;
+
+  // ШКАЛА ОТ 1 ДО 10
+
+  for (let level = 1; level <= 10; level++) {
+
+    const r = R * level / 10;
+
+    const pts = areas.map((_, i) =>
+      point(cx, cy, r, i)
+    );
+
+    el('polygon', {
+      points: polygon(pts),
+      fill: 'none',
+      stroke: level === 10 ? '#aeb9ad' : '#dce2da',
+      'stroke-width': level === 10 ? 1.7 : 1
+    });
+
+  }
+
+  // ЛУЧИ И НАЗВАНИЯ
+
+  areas.forEach((name, i) => {
+
+    const [x, y] = point(cx, cy, R, i);
+
+    el('line', {
+      x1: cx,
+      y1: cy,
+      x2: x,
+      y2: y,
+      stroke: '#bfc9bf',
+      'stroke-width': 1.2
+    });
+
+    // ДЕЛЕНИЯ НА ЛУЧАХ
+
+    for (let n = 1; n <= 10; n++) {
+
+      const [tx, ty] = point(cx, cy, R * n / 10, i);
+
+      el('circle', {
+        cx: tx,
+        cy: ty,
+        r: 1.8,
+        fill: '#aeb9ad'
+      });
+
+    }
+
+    // НАЗВАНИЯ КРИТЕРИЕВ
+
+    const [lx, ly] = point(cx, cy, R + 38, i);
+
+    let anchor = 'middle';
+
+    if (lx < cx - 25) anchor = 'end';
+    if (lx > cx + 25) anchor = 'start';
+
+    el('text', {
+      x: lx,
+      y: ly + 4,
+      'text-anchor': anchor,
+      fill: '#34453a',
+      'font-size': name.length > 20 ? 12 : 14,
+      'font-weight': 600
+    }, wheel, name);
+
+  });
+
+  // ЗАКРАШЕННАЯ ОБЛАСТЬ
+
+  const data = areas.map((_, i) =>
+    point(cx, cy, R * values[i] / 10, i)
+  );
+
+  el('polygon', {
+    points: polygon(data),
+    fill: '#8eae98',
+    'fill-opacity': .48,
+    stroke: '#557d64',
+    'stroke-width': 3,
+    'stroke-linejoin': 'round'
+  });
+
+  // ТОЧКИ ЗНАЧЕНИЙ
+
+  data.forEach(([x, y], i) => {
+
+    el('circle', {
+      cx: x,
+      cy: y,
+      r: 5,
+      fill: colors[i],
+      stroke: '#fff',
+      'stroke-width': 2
+    });
+
+  });
+
+  el('circle', {
+    cx,
+    cy,
+    r: 3,
+    fill: '#557d64'
+  });
+
+  // ЦИФРЫ ШКАЛЫ
+
+  for (let n = 1; n <= 10; n++) {
+
+    const [x, y] = point(cx, cy, R * n / 10, 0);
+
+    el('text', {
+      x: x + 7,
+      y: y + 3,
+      'font-size': 9,
+      fill: '#7c897e'
+    }, wheel, String(n));
+
+  }
+
+}
+
+// СОЗДАНИЕ ПОЛЗУНКОВ И ПОЛЕЙ
+
+const sliders = document.getElementById('sliders');
+const plans = document.getElementById('plans');
+
+areas.forEach((name, i) => {
+
+  // ПОЛЗУНОК
+
+  const row = document.createElement('div');
+
+  row.className = 'slider-row';
+
   row.innerHTML = `
-    <span class="color-dot" style="background:${c.color}"></span>
-    <span class="label">${c.name}</span>
-    <input type="range" min="0" max="10" step="1" value="5" data-i="${i}">
-    <span class="value">5</span>
-  `;
-  slidersBox.appendChild(row);
-});
-
-slidersBox.addEventListener("input", e => {
-  if (e.target.type !== "range") return;
-  const i = +e.target.dataset.i;
-  values[i] = +e.target.value;
-  e.target.parentElement.querySelector(".value").textContent = e.target.value;
-  drawWheel();
-});
-
-// Поля планов
-const plansBox = document.getElementById("plans");
-CRITERIA.forEach((c, i) => {
-  const card = document.createElement("div");
-  card.className = "plan-card";
-  card.style.setProperty("--clr", c.color);
-  card.innerHTML = `
-    <div class="plan-title">
-      <span class="color-dot" style="background:${c.color}; width:10px; height:10px; border-radius:50%; display:inline-block;"></span>
-      ${c.name}
+    <div class="slider-head">
+      <label for="range${i}">${name}</label>
+      <output id="out${i}">5 / 10</output>
     </div>
-    <textarea placeholder="Мои шаги к ${c.name.toLowerCase()}..."></textarea>
+
+    <input
+      id="range${i}"
+      type="range"
+      min="0"
+      max="10"
+      step="1"
+      value="5"
+      aria-label="Оценка: ${name}"
+    >
   `;
-  plansBox.appendChild(card);
+
+  sliders.appendChild(row);
+
+  row.querySelector('input').addEventListener('input', e => {
+
+    values[i] = +e.target.value;
+
+    document.getElementById('out' + i).textContent =
+      values[i] + ' / 10';
+
+    renderWheel();
+
+  });
+
+  // ТЕКСТОВОЕ ПОЛЕ
+
+  const p = document.createElement('div');
+
+  p.className = 'plan-item';
+
+  p.innerHTML = `
+    <label for="plan${i}">${name}</label>
+
+    <textarea
+      id="plan${i}"
+      placeholder="Мои конкретные шаги…">
+    </textarea>
+  `;
+
+  plans.appendChild(p);
+
+  p.querySelector('textarea').addEventListener(
+    'input',
+    updatePrintPlans
+  );
+
 });
 
-function polar(angle, r) {
-  return [r * Math.cos(angle), r * Math.sin(angle)];
-}
+// ОБНОВЛЕНИЕ ПЛАНА ДЛЯ ПЕЧАТИ
 
-function drawWheel() {
-  const svg = document.getElementById("wheel");
-  svg.innerHTML = "";
+function updatePrintPlans() {
 
-  const bg = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  bg.setAttribute("cx", 0); bg.setAttribute("cy", 0); bg.setAttribute("r", MAX_R);
-  bg.setAttribute("fill", "#f8f9ff");
-  bg.setAttribute("stroke", "#d0d4e8");
-  bg.setAttribute("stroke-width", "1.5");
-  svg.appendChild(bg);
+  const dest = document.getElementById('printPlans');
 
-  for (let lv = 1; lv <= LEVELS; lv++) {
-    const r = (lv / LEVELS) * MAX_R;
-    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    c.setAttribute("cx", 0); c.setAttribute("cy", 0); c.setAttribute("r", r);
-    c.setAttribute("fill", "none");
-    c.setAttribute("stroke", "#d0d4e8");
-    c.setAttribute("stroke-width", lv === LEVELS ? "1.5" : "0.8");
-    c.setAttribute("stroke-dasharray", lv === LEVELS ? "none" : "2,3");
-    svg.appendChild(c);
+  dest.innerHTML = '';
 
-    if (lv % 2 === 0) {
-      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      t.setAttribute("x", 4);
-      t.setAttribute("y", -r + 4);
-      t.setAttribute("font-size", "10");
-      t.setAttribute("fill", "#999");
-      t.textContent = lv;
-      svg.appendChild(t);
-    }
-  }
+  areas.forEach((name, i) => {
 
-  for (let i = 0; i < N; i++) {
-    const a = START_ANGLE + i * ANGLE_PER;
-    const [x, y] = polar(a, MAX_R);
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.setAttribute("x1", 0); line.setAttribute("y1", 0);
-    line.setAttribute("x2", x); line.setAttribute("y2", y);
-    line.setAttribute("stroke", "#d0d4e8");
-    line.setAttribute("stroke-width", "1");
-    svg.appendChild(line);
-  }
+    const card = document.createElement('div');
 
-  CRITERIA.forEach((c, i) => {
-    const v = values[i];
-    if (v <= 0) return;
-    const r = (v / LEVELS) * MAX_R;
-    const a1 = START_ANGLE + i * ANGLE_PER;
-    const a2 = a1 + ANGLE_PER;
-    const [x1, y1] = polar(a1, r);
-    const [x2, y2] = polar(a2, r);
-    const largeArc = ANGLE_PER > Math.PI ? 1 : 0;
-    const d = `M 0 0 L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`;
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", d);
-    path.setAttribute("fill", c.color);
-    path.setAttribute("fill-opacity", "0.75");
-    path.setAttribute("stroke", c.color);
-    path.setAttribute("stroke-width", "1.5");
-    svg.appendChild(path);
+    card.className = 'print-plan';
+
+    const h = document.createElement('h3');
+
+    h.textContent = `${name} — ${values[i]}/10`;
+
+    const p = document.createElement('p');
+
+    p.textContent =
+      document.getElementById('plan' + i).value.trim()
+      || 'Пока не определено.';
+
+    card.append(h, p);
+
+    dest.appendChild(card);
+
   });
 
-  CRITERIA.forEach((c, i) => {
-    const a = START_ANGLE + (i + 0.5) * ANGLE_PER;
-    const [x, y] = polar(a, MAX_R + 35);
-    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    t.setAttribute("x", x);
-    t.setAttribute("y", y);
-    t.setAttribute("text-anchor", "middle");
-    t.setAttribute("dominant-baseline", "middle");
-    t.setAttribute("font-size", "12");
-    t.setAttribute("font-weight", "600");
-    t.setAttribute("fill", c.color);
-    
-    const words = c.name.split(" ");
-    if (words.length > 2) {
-      const mid = Math.ceil(words.length / 2);
-      const line1 = words.slice(0, mid).join(" ");
-      const line2 = words.slice(mid).join(" ");
-      const ts1 = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-      ts1.setAttribute("x", x); ts1.setAttribute("dy", "-0.5em");
-      ts1.textContent = line1;
-      const ts2 = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-      ts2.setAttribute("x", x); ts2.setAttribute("dy", "1.1em");
-      ts2.textContent = line2;
-      t.appendChild(ts1); t.appendChild(ts2);
+}
+
+// СОЗДАНИЕ SVG ДЛЯ PNG
+
+function svgForExport() {
+
+  const W = 1200;
+  const H = 1510;
+
+  const cx = 600;
+  const cy = 390;
+  const R = 275;
+
+  let s = `
+  <svg xmlns="http://www.w3.org/2000/svg"
+       width="${W}"
+       height="${H}"
+       viewBox="0 0 ${W} ${H}">
+
+    <rect width="100%" height="100%" fill="#fffefa"/>
+
+    <text x="600" y="82"
+      text-anchor="middle"
+      font-family="Georgia,serif"
+      font-size="56"
+      fill="#29352f">
+      Колесо моей жизни
+    </text>
+
+    <text x="600" y="125"
+      text-anchor="middle"
+      font-family="Arial"
+      font-size="23"
+      fill="#788078">
+      Моя точка отсчёта
+    </text>
+  `;
+
+  const pt = (r, i) => {
+
+    const a = -Math.PI / 2 + i * 2 * Math.PI / 5;
+
+    return [
+      cx + Math.cos(a) * r,
+      cy + Math.sin(a) * r
+    ];
+
+  };
+
+  const poly = pts =>
+    pts.map(p => p.join(',')).join(' ');
+
+  // СЕТКА
+
+  for (let n = 1; n <= 10; n++) {
+
+    s += `
+      <polygon
+        points="${poly(areas.map((_, i) =>
+          pt(R * n / 10, i)
+        ))}"
+        fill="none"
+        stroke="#dce2da"
+        stroke-width="2"
+      />
+    `;
+
+  }
+
+  // ЛУЧИ И НАЗВАНИЯ
+
+  areas.forEach((name, i) => {
+
+    const [x, y] = pt(R, i);
+    const [lx, ly] = pt(R + 55, i);
+
+    s += `
+      <line
+        x1="${cx}" y1="${cy}"
+        x2="${x}" y2="${y}"
+        stroke="#bfc9bf"
+        stroke-width="2"
+      />
+
+      <text
+        x="${lx}" y="${ly}"
+        text-anchor="middle"
+        font-family="Arial"
+        font-size="23"
+        font-weight="bold"
+        fill="#34453a">
+        ${escapeXml(name)}
+      </text>
+    `;
+
+  });
+
+  // ЗАКРАСКА
+
+  s += `
+    <polygon
+      points="${poly(areas.map((_, i) =>
+        pt(R * values[i] / 10, i)
+      ))}"
+      fill="#8eae98"
+      fill-opacity=".48"
+      stroke="#557d64"
+      stroke-width="5"
+    />
+  `;
+
+  areas.forEach((_, i) => {
+
+    const [x, y] = pt(R * values[i] / 10, i);
+
+    s += `
+      <circle
+        cx="${x}" cy="${y}"
+        r="9"
+        fill="${colors[i]}"
+        stroke="white"
+        stroke-width="3"
+      />
+    `;
+
+  });
+
+  // ПЛАН РАЗВИТИЯ
+
+  s += `
+    <text x="600" y="755"
+      text-anchor="middle"
+      font-family="Georgia,serif"
+      font-size="38"
+      fill="#29352f">
+      Мой план развития
+    </text>
+  `;
+
+  areas.forEach((name, i) => {
+
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+
+    const x = 70 + col * 550;
+    const y = 800 + row * 205;
+
+    const val =
+      document.getElementById('plan' + i).value.trim()
+      || 'Пока не определено.';
+
+    s += `
+      <rect
+        x="${x}" y="${y}"
+        width="510" height="175"
+        rx="18"
+        fill="#f7f8f3"
+        stroke="#dce2da"
+        stroke-width="2"
+      />
+
+      <text
+        x="${x + 22}" y="${y + 38}"
+        font-family="Arial"
+        font-size="23"
+        font-weight="bold"
+        fill="#34453a">
+        ${escapeXml(name)} — ${values[i]}/10
+      </text>
+    `;
+
+    const lines = wrapText(val, 48);
+
+    lines.slice(0, 4).forEach((line, j) => {
+
+      s += `
+        <text
+          x="${x + 22}"
+          y="${y + 78 + j * 27}"
+          font-family="Arial"
+          font-size="19"
+          fill="#4d5a50">
+          ${escapeXml(line)}
+        </text>
+      `;
+
+    });
+
+  });
+
+  s += `
+    <text x="600" y="1460"
+      text-anchor="middle"
+      font-family="Arial"
+      font-size="18"
+      fill="#788078">
+      Моя точка отсчёта •
+      ${new Date().toLocaleDateString('ru-RU')}
+    </text>
+  </svg>
+  `;
+
+  return s;
+
+}
+
+// ПЕРЕНОС ТЕКСТА
+
+function wrapText(t, max) {
+
+  const words = t.split(/\s+/);
+  const lines = [];
+
+  let line = '';
+
+  for (const w of words) {
+
+    if ((line + ' ' + w).trim().length > max) {
+
+      lines.push(line);
+      line = w;
+
     } else {
-      t.textContent = c.name;
+
+      line = (line + ' ' + w).trim();
+
     }
-    svg.appendChild(t);
 
-    const vt = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    const [vx, vy] = polar(a, MAX_R + 55);
-    vt.setAttribute("x", vx);
-    vt.setAttribute("y", vy);
-    vt.setAttribute("text-anchor", "middle");
-    vt.setAttribute("dominant-baseline", "middle");
-    vt.setAttribute("font-size", "11");
-    vt.setAttribute("font-weight", "700");
-    vt.setAttribute("fill", "#555");
-    vt.textContent = values[i] + " / 10";
-    svg.appendChild(vt);
-  });
+  }
 
-  const center = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  center.setAttribute("cx", 0); center.setAttribute("cy", 0); center.setAttribute("r", 6);
-  center.setAttribute("fill", "#fff");
-  center.setAttribute("stroke", "#764ba2");
-  center.setAttribute("stroke-width", "2");
-  svg.appendChild(center);
+  if (line) lines.push(line);
+
+  return lines;
+
 }
 
-async function saveImage() {
-  const container = document.getElementById("capture");
-  container.classList.add("saving");
-  
-  await new Promise(resolve => setTimeout(resolve, 100));
-  
-  const canvas = await html2canvas(container, {
-    backgroundColor: "#ffffff",
-    scale: 2
-  });
-  
-  container.classList.remove("saving");
-  
-  const link = document.createElement("a");
-  const date = document.getElementById("dateInput").value || "wheel";
-  link.download = `колесо_жизни_${date}.png`;
-  link.href = canvas.toDataURL("image/png");
-  link.click();
+// ЗАЩИТА XML
+
+function escapeXml(t) {
+
+  return t.replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&apos;'
+  }[c]));
+
 }
 
-document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10);
-drawWheel();
+// СОХРАНЕНИЕ В PNG
+
+document.getElementById('saveBtn').addEventListener(
+  'click',
+  () => {
+
+    const svg = svgForExport();
+
+    const blob = new Blob(
+      [svg],
+      { type: 'image/svg+xml;charset=utf-8' }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const img = new Image();
+
+    img.onload = () => {
+
+      const canvas = document.createElement('canvas');
+
+      canvas.width = 1200;
+      canvas.height = 1510;
+
+      const ctx = canvas.getContext('2d');
+
+      ctx.drawImage(img, 0, 0);
+
+      URL.revokeObjectURL(url);
+
+      canvas.toBlob(png => {
+
+        const a = document.createElement('a');
+
+        a.href = URL.createObjectURL(png);
+
+        a.download = 'koleso-moei-zhizni.png';
+
+        a.click();
+
+        URL.revokeObjectURL(a.href);
+
+      }, 'image/png');
+
+    };
+
+    img.onerror = () => {
+
+      URL.revokeObjectURL(url);
+
+      alert(
+        'Не удалось создать изображение. ' +
+        'Попробуйте распечатать страницу или сделать скриншот.'
+      );
+
+    };
+
+    img.src = url;
+
+  }
+);
+
+// ПЕЧАТЬ
+
+document.getElementById('printBtn').addEventListener(
+  'click',
+  () => {
+
+    updatePrintPlans();
+
+    document.getElementById('printDate').textContent =
+      'Дата заполнения: ' +
+      new Date().toLocaleDateString('ru-RU');
+
+    window.print();
+
+  }
+);
+
+// ПЕРВОНАЧАЛЬНЫЙ ЗАПУСК
+
+renderWheel();
+updatePrintPlans();
+
 </script>
+
 </body>
 </html>
